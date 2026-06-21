@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetStore | Tu Tienda de Mascotas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            /* Paleta Premium para Tienda de Mascotas */
+            --primary-color: #FF6B6B; /* Coral Cálido */
+            --primary-hover: #FF5252;
+            --primary-light: #FFEBEB;
+            --secondary-color: #4ECDC4; /* Menta/Turquesa */
+            --bg-main: #F4F7F6; /* Fondo crema suave */
+            --card-bg: #FFFFFF;
+            --text-main: #2B2D42; /* Pizarra oscuro */
+            --text-muted: #8D99AE;
+            --border-color: #E2E8F0;
+            --star-active: #FFC107;
+            --star-inactive: #E2E8F0;
+            
+            /* Sombras Orgánicas y Bordes Curvos */
+            --shadow-sm: 0 2px 8px rgba(43, 45, 66, 0.04);
+            --shadow-md: 0 10px 25px rgba(43, 45, 66, 0.05);
+            --shadow-hover: 0 15px 35px rgba(255, 107, 107, 0.12);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+
+            /* Tipografía */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            
+            /* Transiciones */
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* RESET & ESTILOS BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+            outline: none;
+            border: none;
+        }
+
+        /* NAVEGACIÓN (Header) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-md);
+            border-bottom: 1px solid rgba(255, 107, 107, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        /* Logotipo PetStore */
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            padding: 0.4rem;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Barra de Búsqueda */
+        .search-container {
+            flex-grow: 1;
+            max-width: 450px;
+            position: relative;
+            display: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.2rem 0.8rem 3rem;
+            border-radius: var(--radius-full);
+            border: 2px solid transparent;
+            background-color: #EDF2F1;
+            color: var(--text-main);
+            transition: var(--transition);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .search-input:focus {
+            background-color: var(--card-bg);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.3rem;
+        }
+
+        /* Iconos de Acción (Perfil, Carrito) */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .icon-btn {
+            background: none;
+            color: var(--text-main);
+            font-size: 1.6rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.4rem;
+            border-radius: 50%;
+        }
+
+        .icon-btn:hover {
+            color: var(--primary-color);
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            height: 20px;
+            min-width: 20px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            border: 2px solid var(--card-bg);
+            box-shadow: 0 2px 6px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Estilo para el área del usuario autenticado en la navbar */
+        .user-logged-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background-color: var(--primary-light);
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .user-welcome-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .btn-logout {
+            background: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-logout:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Menú Desktop (Categorías) */
+        .desktop-menu {
+            display: none;
+            gap: 2.2rem;
+            align-items: center;
+        }
+
+        .desktop-menu > li {
+            position: relative;
+        }
+
+        .nav-link {
+            font-weight: 700;
+            color: var(--text-main);
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link i {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* Dropdown Desktop */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            background-color: var(--card-bg);
+            min-width: 220px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            padding: 0.8rem 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .desktop-menu > li:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .desktop-menu > li:hover .nav-link i {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.6rem 1.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding-left: 1.8rem;
+        }
+
+        /* Hamburguesa Móvil */
+        .hamburger-btn {
+            display: block;
+            background: none;
+            font-size: 1.8rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hamburger-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Menú Lateral Móvil (Off-canvas) */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(43, 45, 66, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            background-color: var(--card-bg);
+            z-index: 1002;
+            padding: 2.5rem 1.8rem;
+            box-shadow: var(--shadow-hover);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow-y: auto;
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(100%);
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid var(--bg-main);
+        }
+
+        .close-menu-btn {
+            background: none;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-menu-btn:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .mobile-nav-link {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--primary-color);
+            padding-left: 0.5rem;
+        }
+
+        @media (min-width: 900px) {
+            .search-container { display: block; }
+            .desktop-menu { display: flex; }
+            .hamburger-btn { display: none; }
+        }
+
+        /* SECCIONES Y CATÁLOGO */
+        main {
+            margin-top: 90px;
+            padding: 3rem 1.5rem;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* BARRA DE FILTROS POR CATEGORÍAS */
+        .category-filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
+        }
+
+        /* Título de Categoría Estilizado */
+        h3.species-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 2rem;
+            color: var(--text-main);
+        }
+
+        h3.species-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 5px;
+            background: var(--secondary-color);
+            border-radius: var(--radius-full);
+        }
+
+        /* GRID LAYOUT DE PRODUCTOS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            padding: 1.5rem 0;
+        }
+
+        @media (min-width: 640px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 992px) {
+            .product-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (min-width: 1200px) {
+            .product-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+        }
+
+        /* PRODUCT CARD PREMIUM */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(255, 107, 107, 0.1);
+        }
+
+        /* Contenedor de Imagen */
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            overflow: hidden;
+            background-color: #F8F9FA;
+        }
+
+        .card-image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .product-card:hover .card-image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        /* Etiquetas */
+        .badge-offer {
+            position: absolute;
+            top: 1.2rem;
+            left: 1.2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Contenido Interno */
+        .card-content {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+            color: var(--text-main);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            line-clamp: 3;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        /* Calificación */
+        .rating-container {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .stars {
+            color: var(--star-inactive);
+            font-size: 1.1rem;
+            display: flex;
+            gap: 3px;
+            cursor: pointer;
+        }
+
+        .stars i {
+            transition: var(--transition);
+        }
+
+        .stars i.active, .stars i.hovered {
+            color: var(--star-active);
+        }
+
+        .rating-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Precio */
+        .price-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .current-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+        }
+
+        /* Botón de Acción */
+        .btn-add-cart {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            transition: var(--transition);
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.25);
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-add-cart:active {
+            transform: translateY(1px);
+        }
+
+        /* MODAL FORMULARIO LOGIN/REGISTRO */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(43, 45, 66, 0.5);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 420px;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            transform: translateY(-30px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: translateY(0);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.2rem;
+            background: none;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .modal-tab {
+            background: none;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding-bottom: 0.5rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .modal-tab.active {
+            color: var(--primary-color);
+        }
+
+        .modal-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            border-radius: var(--radius-full);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--transition);
+            background-color: #F8F9FA;
+        }
+
+        .form-input:focus {
+            background-color: var(--card-bg);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .error-message {
+            font-size: 0.8rem;
+            color: #EF4444;
+            font-weight: 700;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 107, 107, 0.35);
+        }
+
+        /* SECCIÓN DE RESEÑAS */
+        .reviews-section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .reviews-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 750px;
+            margin: 2rem auto;
+        }
+
+        .review-card {
+            background-color: var(--bg-main);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: left;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .review-author {
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-author i {
+            color: var(--primary-color);
+        }
+
+        .review-stars {
+            color: var(--star-active);
+            font-size: 0.95rem;
+        }
+
+        .review-comment {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .review-controls {
+            margin-top: 2rem;
+        }
+
+        .review-login-msg {
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .review-login-msg i {
+            color: var(--primary-color);
+        }
+
+        /* Formulario para escribir Reseñas */
+        .review-form-box {
+            max-width: 600px;
+            margin: 2rem auto 0 auto;
+            padding: 2rem;
+            background-color: var(--bg-main);
+            border-radius: var(--radius-md);
+            border: 2px dashed rgba(255, 107, 107, 0.2);
+            text-align: left;
+            display: none; /* Oculto por defecto, se activa al dar clic en escribir */
+            transition: var(--transition);
+        }
+
+        .review-form-box.active {
+            display: block;
+            animation: slideDown 0.4s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .review-form-box.active {
+                display: block;
+                animation: slideDown 0.4s ease forwards;
+            }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .review-form-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .interactive-stars {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            color: var(--star-inactive);
+            margin-bottom: 1.2rem;
+            cursor: pointer;
+        }
+
+        .interactive-stars i.active {
+            color: var(--star-active);
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .review-textarea {
+            width: 100%;
+            height: 100px;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 2px solid var(--border-color);
+            background-color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            resize: none;
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .review-textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .review-btn-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-cancel:hover {
+            background-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+/* ===== ADMIN PANEL STYLES ===== */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-modal.show { display: flex; }
+        .admin-modal-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .admin-modal-box h2 { margin-bottom: 1.5rem; }
+        .admin-modal-box input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+        }
+        .admin-modal-box input:focus {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+        .admin-modal-box button {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .admin-modal-box p { 
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .admin-panel {
+            display: none;
+            position: fixed;
+            z-index: 1500;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-main);
+            overflow-y: auto;
+            padding: 100px 20px;
+        }
+        .admin-panel.show { display: block; }
+        .admin-panel-content { max-width: 1200px; margin: 0 auto; }
+        .admin-panel h1 { margin-bottom: 2rem; }
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .admin-tab {
+            background: none;
+            border: none;
+            padding: 1rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+        .admin-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        .admin-content { display: none; }
+        .admin-content.active { display: block; }
+        .admin-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .admin-product-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(43,45,66,0.05);
+        }
+        .admin-product-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .admin-product-item-info {
+            padding: 1rem;
+        }
+        .admin-product-item-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .admin-product-item-actions button {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .btn-admin-edit {
+            background: var(--secondary-color);
+            color: white;
+        }
+        .btn-admin-delete {
+            background: var(--primary-color);
+            color: white;
+        }
+        .admin-form-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 600px;
+        }
+        .admin-form-box input,
+        .admin-form-box textarea,
+        .admin-form-box select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+        }
+        .admin-form-box input:focus,
+        .admin-form-box textarea:focus,
+        .admin-form-box select:focus {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+        .admin-form-box textarea { min-height: 100px; resize: vertical; }
+        .admin-image-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--primary-light);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        .admin-image-input-label:hover {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+            transform: translateY(-2px);
+        }
+        .admin-image-input-label:active {
+            transform: translateY(0);
+        }
+        #adminImageInput { display: none; }
+        .admin-img-preview {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        .admin-logout-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            font-weight: 700;
+        }
+        
+        .admin-logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+        }
+        
+        .admin-logout-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ===== CART DRAWER STYLES ===== */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(43, 45, 66, 0.45);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background: var(--card-bg);
+            z-index: 3001;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -8px 0 40px rgba(43, 45, 66, 0.15);
+            transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+        }
+        .cart-drawer.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 1.8rem;
+            border-bottom: 2px solid var(--bg-main);
+            flex-shrink: 0;
+        }
+        .cart-header h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .cart-header h2 i { color: var(--primary-color); }
+
+        .cart-close-btn {
+            background: var(--bg-main);
+            border: none;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .cart-close-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .cart-items-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .cart-items-container::-webkit-scrollbar { width: 5px; }
+        .cart-items-container::-webkit-scrollbar-track { background: var(--bg-main); }
+        .cart-items-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+
+        .cart-empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        .cart-empty-state i {
+            font-size: 4rem;
+            color: var(--border-color);
+        }
+        .cart-empty-state p {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .cart-empty-state span {
+            font-size: 0.9rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            animation: slideInCart 0.3s ease;
+            position: relative;
+        }
+        @keyframes slideInCart {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .cart-item-img {
+            width: 68px;
+            height: 68px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--border-color);
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .cart-item-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cart-item-price-unit {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: 800;
+            line-height: 1;
+        }
+        .qty-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        .qty-display {
+            font-size: 0.95rem;
+            font-weight: 800;
+            min-width: 22px;
+            text-align: center;
+            color: var(--text-main);
+        }
+        .cart-item-total {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-top: 0.3rem;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.2rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .cart-item-remove:hover {
+            color: var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        .cart-footer {
+            border-top: 2px solid var(--bg-main);
+            padding: 1.5rem 1.8rem;
+            flex-shrink: 0;
+            background: var(--card-bg);
+        }
+
+        .cart-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .cart-summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            padding-top: 0.6rem;
+            border-top: 2px solid var(--border-color);
+            margin-top: 0.3rem;
+        }
+        .cart-summary-row.total span:last-child {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1.05rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+            transition: var(--transition);
+            margin-bottom: 0.8rem;
+        }
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 107, 107, 0.45);
+        }
+        .btn-checkout:active { transform: translateY(0); }
+        .btn-checkout:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-clear-cart {
+            width: 100%;
+            padding: 0.65rem;
+            background: none;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-clear-cart:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        /* Cart badge pulse animation */
+        @keyframes badgePop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+        .badge.pop { animation: badgePop 0.35s ease forwards; }
+
+        /* Checkout page overlay */
+        .checkout-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-main);
+            z-index: 4000;
+            display: none;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+        .checkout-overlay.active { display: block; }
+
+        .checkout-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .checkout-top {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .btn-back-checkout {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.6rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        .btn-back-checkout:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        .checkout-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 720px) {
+            .checkout-grid { grid-template-columns: 1fr 360px; }
+        }
+
+        .checkout-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+        .checkout-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--bg-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkout-field {
+            margin-bottom: 1rem;
+        }
+        .checkout-field label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+        .checkout-field input, .checkout-field select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+            background: var(--bg-main);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+        .checkout-field input:focus, .checkout-field select:focus {
+            border-color: var(--primary-color);
+            background: var(--card-bg);
+            box-shadow: 0 0 0 4px var(--primary-light);
+            outline: none;
+        }
+        .checkout-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkout-order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--bg-main);
+            font-size: 0.92rem;
+        }
+        .checkout-order-item:last-of-type { border-bottom: none; }
+        .checkout-order-item-name { font-weight: 700; color: var(--text-main); flex: 1; }
+        .checkout-order-item-qty { color: var(--text-muted); font-weight: 600; margin: 0 0.8rem; }
+        .checkout-order-item-price { font-weight: 800; color: var(--primary-color); }
+
+        .checkout-totals {
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 2px solid var(--bg-main);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .checkout-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .checkout-total-row.grand {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 0.5rem;
+        }
+        .checkout-total-row.grand span:last-child { color: var(--primary-color); }
+
+        .btn-pay-now {
+            width: 100%;
+            padding: 1.1rem;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+            transition: var(--transition);
+        }
+        .btn-pay-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(16, 185, 129, 0.45);
+        }
+
+        .checkout-success {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            gap: 1.2rem;
+        }
+        .checkout-success.active { display: flex; }
+        .checkout-success-icon {
+            font-size: 5rem;
+            color: #10B981;
+            animation: successPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes successPop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .checkout-success h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .checkout-success p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 380px;
+        }
+        .btn-back-home {
+            margin-top: 1rem;
+            padding: 0.9rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(255, 107, 107, 0.3);
+            transition: var(--transition);
+        }
+        .btn-back-home:hover { transform: translateY(-2px); }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            
+            <button class="hamburger-btn" id="mobile-menu-open" aria-label="Abrir Menú">
+                <i class="ph ph-list"></i>
+            </button>
+
+            <a href="#" class="logo">
+                <i class="ph-fill ph-pawprint"></i>
+                PetStore
+            </a>
+
+            <div class="search-container">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" placeholder="Buscar alimentos, juguetes, accesorios...">
+            </div>
+
+            <nav>
+                <ul class="desktop-menu">
+                    <li>
+                        <a href="#" class="nav-link active">Catálogo <i class="ph ph-caret-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#perros" class="dropdown-item">Perros</a></li>
+                            <li><a href="#gatos" class="dropdown-item">Gatos</a></li>
+                            <li><a href="#pequenas" class="dropdown-item">Pequeñas Mascotas</a></li>
+                            <li><a href="#aves" class="dropdown-item">Aves</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#resenas" class="nav-link">Opiniones</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div id="auth-nav-container">
+                    <button class="icon-btn" id="profile-modal-btn" aria-label="Perfil de usuario">
+                        <i class="ph ph-user"></i>
+                    </button>
+                </div>
+                
+                <button class="icon-btn" id="cartToggleBtn" aria-label="Carrito de compras">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span class="badge" id="cartBadge" style="display:none;">0</span>
+                </button>
+                
+                <button class="icon-btn" id="adminBtnNavbar" aria-label="Panel de Admin" style="display: none;" title="Panel de Administrador">
+                    <i class="ph-fill ph-gear"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+    <aside class="mobile-menu" id="mobile-sidebar">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <i class="ph-fill ph-pawprint"></i> PetStore
+            </div>
+            <button class="close-menu-btn" id="mobile-menu-close" aria-label="Cerrar Menú">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        
+        <div class="search-container" style="display: block; margin-bottom: 2rem;">
+            <i class="ph ph-magnifying-glass search-icon"></i>
+            <input type="text" class="search-input" placeholder="Buscar...">
+        </div>
+
+        <ul class="mobile-nav-list">
+            <li><span class="mobile-nav-link" style="color: var(--primary-color); font-weight: 800; cursor: default;">Catálogo</span></li>
+            <li><a href="#perros" class="mobile-nav-link" style="padding-left: 1rem;">Perros <i class="ph ph-caret-right"></i></a></li>
+            <li><a href="#gatos" class="mobile-nav-link" style="padding-left: 1rem;">Gatos <i class="ph ph-caret-right"></i></a></li>
+            <li><a href="#pequenas" class="mobile-nav-link" style="padding-left: 1rem;">Pequeñas Mascotas <i class="ph ph-caret-right"></i></a></li>
+            <li><a href="#aves" class="mobile-nav-link" style="padding-left: 1rem;">Aves <i class="ph ph-caret-right"></i></a></li>
+            
+            <li style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid var(--bg-main);" id="mobile-auth-container">
+                <a href="#" class="mobile-nav-link" id="mobile-login-btn"><span><i class="ph ph-user" style="margin-right: 0.5rem;"></i> Iniciar Sesión</span></a>
+            </li>
+            
+            <li>
+                <a href="#" class="mobile-nav-link" id="mobileCartBtn"><span><i class="ph ph-shopping-bag" style="margin-right: 0.5rem;"></i> Carrito (<span id="mobileCartCount">0</span>)</span></a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-container">
+            <button class="modal-close-btn" id="modal-close"><i class="ph ph-x"></i></button>
+            
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="tab-login">Ingresar</button>
+                <button class="modal-tab" id="tab-register">Registrarse</button>
+            </div>
+
+            <form id="auth-form" novalidate>
+                <div class="form-group" id="group-name" style="display: none;">
+                    <label for="auth-name">Nombre de Usuario</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-user"></i>
+                        <input type="text" id="auth-name" class="form-input" placeholder="Tu nombre o apodo">
+                    </div>
+                    <div class="error-message" id="error-name">Por favor ingresa tu nombre.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-email">Correo Electrónico</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-envelope"></i>
+                        <input type="email" id="auth-email" class="form-input" placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="error-message" id="error-email">Formato de correo inválido (ej. usuario@dominio.com).</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-password">Contraseña</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-lock"></i>
+                        <input type="password" id="auth-password" class="form-input" placeholder="••••••••">
+                    </div>
+                    <div class="error-message" id="error-password">La contraseña debe tener al menos 6 caracteres.</div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-auth-submit">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Catálogo</h2>
+                <p class="section-subtitle">Encuentra la mejor selección de productos para tus mascotas.</p>
+            </div>
+        </div>
+
+        <div class="category-filter-bar">
+            <button class="filter-chip active" data-filter="all">Todos</button>
+            <button class="filter-chip" data-filter="alimento">Alimentos</button>
+            <button class="filter-chip" data-filter="juguetes">Juguetes</button>
+            <button class="filter-chip" data-filter="accesorios">Accesorios</button>
+        </div>
+
+        <h3 id="perros" class="species-title" style="margin-bottom: 1.5rem; color: var(--text-main); font-family: var(--font-heading);">Artículos para Perros</h3>
+        <section class="product-grid" style="margin-bottom: 4rem;">
+            
+            <article class="product-card" data-category="alimento">
+                <div class="card-image-wrapper">
+                    <span class="badge-offer">Popular</span>
+                    <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80" alt="Croquetas Premium 15 kg" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Croquetas+Perro';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Alimentación</span>
+                    <h3 class="product-title">Croquetas Premium 15 kg</h3>
+                    <p class="product-desc">Nutrición balanceada con proteína de alta calidad para mantener a tu perro fuerte y sano.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$899.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Correa+Retractil" alt="Correa Retráctil">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Paseo</span>
+                    <h3 class="product-title">Correa Retráctil</h3>
+                    <p class="product-desc">Libertad y seguridad en cada paseo. Sistema de bloqueo rápido y mango ergonómico.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$299.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600369672770-985fd30005eb?auto=format&fit=crop&w=600&q=80" alt="Cama Acolchonada Mediana" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Cama+Mediana';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Descanso</span>
+                    <h3 class="product-title">Cama Acolchonada Mediana</h3>
+                    <p class="product-desc">Máximo confort para el descanso de tu mejor amigo. Base antideslizante y funda lavable.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$649.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="juguetes">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=600&q=80" alt="Juguete Mordedera de Caucho" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Mordedera';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Diversión</span>
+                    <h3 class="product-title">Juguete Mordedera de Caucho</h3>
+                    <p class="product-desc">Ultra resistente, ideal para mantener a tu perro entretenido y cuidar su salud dental.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$149.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Shampoo+Perros" alt="Shampoo para Perros 500 ml">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Higiene</span>
+                    <h3 class="product-title">Shampoo para Perros 500 ml</h3>
+                    <p class="product-desc">Fórmula suave que protege la piel sensible, dejando un pelaje brillante y con buen aroma.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$129.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Plato+Acero" alt="Plato Antiderrapante de Acero">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Accesorios</span>
+                    <h3 class="product-title">Plato Antiderrapante de Acero</h3>
+                    <p class="product-desc">Resistente, fácil de lavar y con base de goma para evitar derrames durante la comida.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$189.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+        </section>
+
+        <h3 id="gatos" class="species-title" style="margin-bottom: 1.5rem; color: var(--text-main); font-family: var(--font-heading);">Artículos para Gatos</h3>
+        <section class="product-grid" style="margin-bottom: 4rem;">
+
+            <article class="product-card" data-category="alimento">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Croquetas+Gato" alt="Croquetas para Gato 10 kg">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Alimentación</span>
+                    <h3 class="product-title">Croquetas para Gato 10 kg</h3>
+                    <p class="product-desc">Alimento completo con vitaminas y taurina para la salud visual y cardíaca de tu gato.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$749.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Arena Aglomerante 10 kg" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Arena+Gatos';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Higiene</span>
+                    <h3 class="product-title">Arena Aglomerante 10 kg</h3>
+                    <p class="product-desc">Control máximo de olores con fórmula de rápida aglomeración y libre de polvo.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$229.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Rascador+Carton" alt="Rascador de Cartón">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Accesorios</span>
+                    <h3 class="product-title">Rascador de Cartón</h3>
+                    <p class="product-desc">Ideal para que afile sus uñas y libere estrés. Incluye catnip para mayor atracción.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$199.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <span class="badge-offer">Premium</span>
+                    <img src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=600&q=80" alt="Torre para Gatos" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Torre+Gatos';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Mobiliario</span>
+                    <h3 class="product-title">Torre para Gatos</h3>
+                    <p class="product-desc">Centro de entretenimiento con múltiples niveles, refugios acolchados y postes de sisal.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$1,299.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="juguetes">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Raton+Catnip" alt="Juguete Ratón con Catnip">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Diversión</span>
+                    <h3 class="product-title">Juguete Ratón con Catnip</h3>
+                    <p class="product-desc">Despierta su instinto cazador con este clásico juguete relleno de hierba gatera.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$89.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Transportadora" alt="Transportadora Mediana">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Viaje</span>
+                    <h3 class="product-title">Transportadora Mediana</h3>
+                    <p class="product-desc">Segura, ventilada y fácil de limpiar. Perfecta para visitas al veterinario o viajes.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$599.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+        </section>
+
+        <h3 id="pequenas" class="species-title" style="margin-bottom: 1.5rem; color: var(--text-main); font-family: var(--font-heading);">Pequeñas Mascotas</h3>
+        <section class="product-grid" style="margin-bottom: 4rem;">
+            
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1585152865910-189617d91e0a?auto=format&fit=crop&w=600&q=80" alt="Jaula para Hámster" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Jaula+Hamster';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Hábitat</span>
+                    <h3 class="product-title">Jaula para Hámster</h3>
+                    <p class="product-desc">Jaula de niveles con túneles de exploración y accesorios básicos incluidos.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$499.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Bebedero" alt="Bebedero Automático">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Accesorios</span>
+                    <h3 class="product-title">Bebedero Automático</h3>
+                    <p class="product-desc">Sistema antigoteo para mantener el agua fresca y la jaula limpia por más tiempo.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$99.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="juguetes">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1425082661705-1834bfd0999c?auto=format&fit=crop&w=600&q=80" alt="Rueda de Ejercicio" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Rueda+Ejercicio';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Diversión</span>
+                    <h3 class="product-title">Rueda de Ejercicio</h3>
+                    <p class="product-desc">Diseño ergonómico y rodamiento silencioso para que tu mascota se ejercite sin molestias.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$159.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="alimento">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Alimento+Conejo" alt="Alimento para Conejo 2 kg">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Alimentación</span>
+                    <h3 class="product-title">Alimento para Conejo 2 kg</h3>
+                    <p class="product-desc">Mezcla alta en fibra con heno y vegetales para el bienestar digestivo de tu conejo.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$189.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Casa+Madera" alt="Casa de Madera para Roedores">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Hábitat</span>
+                    <h3 class="product-title">Casa de Madera para Roedores</h3>
+                    <p class="product-desc">Refugio seguro de madera natural no tóxica, ideal para descanso y roer saludablemente.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$249.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Viruta+Lecho" alt="Viruta para Lecho 5 kg">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Higiene</span>
+                    <h3 class="product-title">Viruta para Lecho 5 kg</h3>
+                    <p class="product-desc">Sustrato absorbente y libre de polvo para mantener el hábitat fresco y sin malos olores.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$139.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+        </section>
+
+        <h3 id="aves" class="species-title" style="margin-bottom: 1.5rem; color: var(--text-main); font-family: var(--font-heading);">Artículos para Aves</h3>
+        <section class="product-grid" style="margin-bottom: 4rem;">
+            
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Jaula+Canarios" alt="Jaula para Canarios">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Hábitat</span>
+                    <h3 class="product-title">Jaula para Canarios</h3>
+                    <p class="product-desc">Hogar amplio y seguro con perchas, bandeja extraíble y comederos dobles incluidos.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$799.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="alimento">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552728089-57105a8b5e98?auto=format&fit=crop&w=600&q=80" alt="Mezcla de Semillas Premium 1 kg" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Semillas';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Alimentación</span>
+                    <h3 class="product-title">Mezcla de Semillas Premium 1 kg</h3>
+                    <p class="product-desc">Semillas seleccionadas y fortificadas para aportar todas las vitaminas que tu ave necesita.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$129.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Bebedero+Aves" alt="Bebedero para Aves">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Accesorios</span>
+                    <h3 class="product-title">Bebedero para Aves</h3>
+                    <p class="product-desc">Se adapta a cualquier tipo de jaula y mantiene el agua fresca, libre de contaminación.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$79.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="juguetes">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Columpio" alt="Columpio de Madera">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Diversión</span>
+                    <h3 class="product-title">Columpio de Madera</h3>
+                    <p class="product-desc">Accesorio clásico de madera natural para que tu ave se divierta y fortalezca sus patas.</p>
+                    <div class="rating-container" data-rating="4"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(4.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$99.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="juguetes">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600101377852-c8204b8686e5?auto=format&fit=crop&w=600&q=80" alt="Juguete con Campanas" onerror="this.onerror=null;this.src='https://placehold.co/600x600/EEF2FF/4F46E5?text=Juguete+Campanas';">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Diversión</span>
+                    <h3 class="product-title">Juguete con Campanas</h3>
+                    <p class="product-desc">Colores brillantes y sonidos suaves para estimular mentalmente a tu ave y evitar el aburrimiento.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$119.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-category="accesorios">
+                <div class="card-image-wrapper">
+                    <img src="https://placehold.co/600x600/EEF2FF/4F46E5?text=Nido" alt="Nido para Periquitos">
+                </div>
+                <div class="card-content">
+                    <span class="product-category">Hábitat</span>
+                    <h3 class="product-title">Nido para Periquitos</h3>
+                    <p class="product-desc">Caja nido de madera, cálida y segura, diseñada específicamente para la cría de aves pequeñas.</p>
+                    <div class="rating-container" data-rating="5"><div class="stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div><span class="rating-text">(5.0/5)</span></div>
+                    <div class="price-container"><span class="current-price">$149.00 MXN</span></div>
+                    <button class="btn-add-cart"><i class="ph ph-shopping-bag"></i> Agregar al carrito</button>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- SECCIÓN DE RESEÑAS -->
+        <section class="reviews-section" id="resenas">
+            <h3 class="species-title" style="margin-top: 0;">Opiniones de la Comunidad</h3>
+            <p class="section-subtitle" style="margin-top: 0.5rem; margin-bottom: 2rem;">Descubre la experiencia de otros dueños de mascotas o comparte la tuya.</p>
+
+            <div class="reviews-container" id="community-reviews">
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author"><i class="ph-fill ph-user-circle"></i> Carlos</span>
+                        <div class="review-stars">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                        </div>
+                    </div>
+                    <p class="review-comment">"Excelente servicio, el envío fue súper rápido y a mi perro le encantaron sus premios."</p>
+                </div>
+            </div>
+
+            <!-- Controles Interactivos de Reseña dependientes de Autenticación -->
+            <div class="review-controls">
+                <p id="msgLoginResena" class="review-login-msg">
+                    <i class="ph ph-lock-key"></i> Inicia sesión para poder escribir una reseña y compartir tu experiencia.
+                </p>
+                
+                <button id="btnEscribirResena" class="btn-add-cart" style="display: none; margin: 0 auto; max-width: 280px;">
+                    <i class="ph ph-pencil-simple"></i> Escribir reseña
+                </button>
+            </div>
+
+            <!-- Formulario dinámico para añadir nueva reseña -->
+            <div class="review-form-box" id="review-form-box">
+                <h4 class="review-form-title"><i class="ph ph-star-half"></i> Déjanos tu opinión</h4>
+                
+                <label style="display: block; font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem;">Calificación:</label>
+                <div class="interactive-stars" id="form-stars">
+                    <i class="ph-fill ph-star" data-value="1"></i>
+                    <i class="ph-fill ph-star" data-value="2"></i>
+                    <i class="ph-fill ph-star" data-value="3"></i>
+                    <i class="ph-fill ph-star" data-value="4"></i>
+                    <i class="ph-fill ph-star" data-value="5"></i>
+                </div>
+
+                <label for="new-review-text" style="display: block; font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem;">Tu comentario:</label>
+                <textarea id="new-review-text" class="review-textarea" placeholder="¿Qué te parecieron nuestros productos o el servicio?"></textarea>
+                
+                <div class="review-btn-row">
+                    <button class="btn-add-cart" id="btn-submit-review" style="width: auto; padding: 0.8rem 2rem;">Publicar opinión</button>
+                    <button class="btn-cancel" id="btn-cancel-review">Cancelar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== ELEMENTOS DE TAREA 7 (CARRITO Y CHECKOUT DRAWER) ===== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2><i class="ph ph-shopping-cart"></i> Tu Carrito</h2>
+            <button class="cart-close-btn" id="cartCloseBtn"><i class="ph ph-x"></i></button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Los artículos agregados se inyectarán aquí -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00 MXN</span>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Envío</span>
+                    <span id="cartShipping">Gratis</span>
+                </div>
+                <div class="cart-summary-row total">
+                    <span>Total</span>
+                    <span id="cartTotal">$0.00 MXN</span>
+                </div>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn" disabled>Proceder al Pago</button>
+            <button class="btn-clear-cart" id="clearCartBtn">Vaciar Carrito</button>
+        </div>
+    </div>
+
+    <!-- Pantalla/Overlay del Checkout -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+        <div class="checkout-content">
+            <div class="checkout-top">
+                <button class="btn-back-checkout" id="backToCartBtn"><i class="ph ph-arrow-left"></i> Volver</button>
+                <h2 class="checkout-title">Finalizar Compra</h2>
+            </div>
+            
+            <div class="checkout-grid" id="checkoutFormGrid">
+                <div class="checkout-card">
+                    <h3><i class="ph ph-truck"></i> Datos de Envío</h3>
+                    <form id="checkoutForm" novalidate>
+                        <div class="checkout-field">
+                            <label for="checkName">Nombre Completo</label>
+                            <input type="text" id="checkName" required placeholder="Juan Pérez">
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkAddress">Dirección</label>
+                            <input type="text" id="checkAddress" required placeholder="Av. Universidad 123, Col. Centro">
+                        </div>
+                        <div class="checkout-row-2">
+                            <div class="checkout-field">
+                                <label for="checkCity">Ciudad</label>
+                                <input type="text" id="checkCity" required placeholder="Guadalajara">
+                            </div>
+                            <div class="checkout-field">
+                                <label for="checkZip">Código Postal</label>
+                                <input type="text" id="checkZip" required placeholder="44100">
+                            </div>
+                        </div>
+                        
+                        <h3 style="margin-top: 2rem;"><i class="ph ph-credit-card"></i> Información de Pago</h3>
+                        <div class="checkout-field">
+                            <label for="checkCard">Número de Tarjeta</label>
+                            <input type="text" id="checkCard" required placeholder="4152 •••• •••• ••••">
+                        </div>
+                        <div class="checkout-row-2">
+                            <div class="checkout-field">
+                                <label for="checkExpiry">Vencimiento</label>
+                                <input type="text" id="checkExpiry" required placeholder="MM/AA">
+                            </div>
+                            <div class="checkout-field">
+                                <label for="checkCvv">CVV</label>
+                                <input type="password" id="checkCvv" required placeholder="•••">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="checkout-card" style="height: fit-content;">
+                    <h3><i class="ph ph-receipt"></i> Resumen del Pedido</h3>
+                    <div id="checkoutOrderItems">
+                        <!-- Items se cargan dinámicamente -->
+                    </div>
+                    <div class="checkout-totals">
+                        <div class="checkout-total-row">
+                            <span>Subtotal</span>
+                            <span id="checkSubtotal">$0.00</span>
+                        </div>
+                        <div class="checkout-total-row">
+                            <span>Envío</span>
+                            <span>Gratis</span>
+                        </div>
+                        <div class="checkout-total-row grand">
+                            <span>Total</span>
+                            <span id="checkGrandTotal">$0.00</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-pay-now" id="payNowBtn"><i class="ph ph-lock-key"></i> Pagar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Éxito en la Compra -->
+            <div class="checkout-success" id="checkoutSuccess">
+                <i class="ph ph-check-circle checkout-success-icon"></i>
+                <h2>¡Pedido Confirmado!</h2>
+                <p>Muchas gracias por tu compra. Tu pedido está siendo procesado y recibirás un correo de confirmación a la brevedad.</p>
+                <button class="btn-back-home" id="successHomeBtn">Volver al Catálogo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. EFECTO STICKY NAVBAR
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 2. MENÚ MÓVIL (OFF-CANVAS)
+            const mobileMenuBtn = document.getElementById('mobile-menu-open');
+            const closeMenuBtn = document.getElementById('mobile-menu-close');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+
+            function openMobileMenu() {
+                mobileSidebar.classList.add('active');
+                mobileOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                mobileSidebar.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMobileMenu);
+            closeMenuBtn.addEventListener('click', closeMobileMenu);
+            mobileOverlay.addEventListener('click', closeMobileMenu);
+
+            const mobileLinks = document.querySelectorAll('.mobile-nav-list .mobile-nav-link:not(#mobile-login-btn):not(#mobileCartBtn)');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // 3. SISTEMA DE CALIFICACIÓN DE ESTRELLAS EN PRODUCTOS (INTERACTIVO)
+            const ratingContainers = document.querySelectorAll('.rating-container');
+
+            ratingContainers.forEach(container => {
+                const stars = container.querySelectorAll('.stars i');
+                const ratingText = container.querySelector('.rating-text');
+                
+                let currentRating = parseInt(container.getAttribute('data-rating')) || 0;
+
+                const renderStars = (rating) => {
+                    stars.forEach((star, index) => {
+                        if (index < rating) {
+                            star.classList.add('active');
+                        } else {
+                            star.classList.remove('active');
+                        }
+                    });
+                };
+
+                renderStars(currentRating);
+
+                stars.forEach((star, index) => {
+                    star.addEventListener('mouseenter', () => {
+                        stars.forEach((s, i) => {
+                            if (i <= index) s.classList.add('hovered');
+                            else s.classList.remove('hovered');
+                        });
+                    });
+
+                    star.addEventListener('mouseleave', () => {
+                        stars.forEach((s) => s.classList.remove('hovered'));
+                        renderStars(currentRating);
+                    });
+
+                    star.addEventListener('click', () => {
+                        currentRating = index + 1;
+                        container.setAttribute('data-rating', currentRating);
+                        ratingText.textContent = `(${currentRating}.0/5)`;
+                        renderStars(currentRating);
+                        
+                        star.style.transform = 'scale(1.25)';
+                        setTimeout(() => star.style.transform = 'scale(1)', 150);
+                    });
+                });
+            });
+
+            // =======================================================
+            // MOTOR DE FILTRADO DINÁMICO (CATEGORÍAS Y BUSCADOR)
+            // =======================================================
+            const filterChips = document.querySelectorAll('.filter-chip');
+            const searchInputs = document.querySelectorAll('.search-input');
+            const productCards = document.querySelectorAll('.product-card');
+            const grids = document.querySelectorAll('.product-grid');
+
+            let currentCategory = 'all';
+            let currentSearchQuery = '';
+
+            function executeFiltering() {
+                productCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    const titleText = card.querySelector('.product-title').textContent.toLowerCase();
+                    const descText = card.querySelector('.product-desc').textContent.toLowerCase();
+
+                    // Evaluar criterios
+                    const matchCategory = (currentCategory === 'all' || cardCategory === currentCategory);
+                    const matchSearch = titleText.includes(currentSearchQuery) || descText.includes(currentSearchQuery);
+
+                    if (matchCategory && matchSearch) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Control visual de los bloques de especies (Ocultar h3/grid si quedan vacíos)
+                grids.forEach(grid => {
+                    const visibleCards = grid.querySelectorAll('.product-card[style="display: flex;"]').length;
+                    const sectionTitle = grid.previousElementSibling;
+
+                    if (visibleCards === 0) {
+                        grid.style.display = 'none';
+                        if (sectionTitle && sectionTitle.classList.contains('species-title')) {
+                            sectionTitle.style.display = 'none';
+                        }
+                    } else {
+                        grid.style.display = 'grid';
+                        if (sectionTitle && sectionTitle.classList.contains('species-title')) {
+                            sectionTitle.style.display = 'block';
+                        }
+                    }
+                });
+            }
+
+            // Manejador de clicks en los Chips de Categoría
+            filterChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    filterChips.forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentCategory = chip.getAttribute('data-filter');
+                    executeFiltering();
+                });
+            });
+
+            // Manejador de eventos input en los buscadores (Sincroniza Desktop y Mobile)
+            searchInputs.forEach(input => {
+                input.addEventListener('input', (e) => {
+                    currentSearchQuery = e.target.value.toLowerCase();
+                    
+                    searchInputs.forEach(si => {
+                        if (si !== e.target) si.value = e.target.value;
+                    });
+                    
+                    executeFiltering();
+                });
+            });
+
+            // =======================================================
+            // LÓGICA DEL FORMULARIO LOGIN/REGISTRO Y NAVBAR
+            // =======================================================
+            const authModal = document.getElementById('auth-modal');
+            const profileModalBtn = document.getElementById('profile-modal-btn');
+            const mobileLoginBtn = document.getElementById('mobile-login-btn');
+            const modalClose = document.getElementById('modal-close');
+            
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const groupName = document.getElementById('group-name');
+            const btnAuthSubmit = document.getElementById('btn-auth-submit');
+            const authForm = document.getElementById('auth-form');
+
+            const authNameInput = document.getElementById('auth-name');
+            const authEmailInput = document.getElementById('auth-email');
+            const authPasswordInput = document.getElementById('auth-password');
+
+            const errorName = document.getElementById('error-name');
+            const errorEmail = document.getElementById('error-email');
+            const errorPassword = document.getElementById('error-password');
+
+            const authNavContainer = document.getElementById('auth-nav-container');
+            const mobileAuthContainer = document.getElementById('mobile-auth-container');
+
+            let isLoginMode = true;
+
+            // Abrir y cerrar modal
+            const openModal = () => authModal.classList.add('active');
+            const closeModal = () => {
+                authModal.classList.remove('active');
+                authForm.reset();
+                clearErrors();
+            };
+
+            if(profileModalBtn) profileModalBtn.addEventListener('click', openModal);
+            if(mobileLoginBtn) mobileLoginBtn.addEventListener('click', () => {
+                closeMobileMenu();
+                openModal();
+            });
+            modalClose.addEventListener('click', closeModal);
+
+            // Cambiar de Pestaña (Tabs)
+            tabLogin.addEventListener('click', () => {
+                isLoginMode = true;
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                groupName.style.display = 'none';
+                btnAuthSubmit.textContent = 'Iniciar Sesión';
+                clearErrors();
+            });
+
+            tabRegister.addEventListener('click', () => {
+                isLoginMode = false;
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+                groupName.style.display = 'block';
+                btnAuthSubmit.textContent = 'Crear Cuenta';
+                clearErrors();
+            });
+
+            function clearErrors() {
+                errorName.style.display = 'none';
+                errorEmail.style.display = 'none';
+                errorPassword.style.display = 'none';
+            }
+
+            // Actualización Dinámica de las Navbars (Desktop y Mobile) + Gestión de Reseñas
+            function updateNavbarUI() {
+                const storedUser = localStorage.getItem('petstore_username');
+                
+                if (storedUser) {
+                    // Actualización de Desktop Navbar
+                    authNavContainer.innerHTML = `
+                        <div class="user-logged-wrapper">
+                            <span class="user-welcome-text">${storedUser}</span>
+                            <button class="btn-logout" id="btn-logout-desktop" aria-label="Cerrar Sesión">
+                                <i class="ph ph-sign-out"></i>
+                            </button>
+                        </div>
+                    `;
+                    // Actualización de Mobile Sidebar
+                    mobileAuthContainer.innerHTML = `
+                        <div class="mobile-nav-link" style="font-weight:700; background-color: var(--primary-light); padding: 0.6rem 1rem; border-radius: var(--radius-md);">
+                            <span style="color: var(--primary-color);"><i class="ph ph-user" style="margin-right:0.5rem"></i> ${storedUser}</span>
+                            <button id="btn-logout-mobile" style="background:none; color: var(--text-muted); cursor:pointer;"><i class="ph ph-sign-out" style="font-size:1.3rem"></i></button>
+                        </div>
+                    `;
+
+                    // Listeners de Cierre de Sesión
+                    document.getElementById('btn-logout-desktop').addEventListener('click', logoutUser);
+                    document.getElementById('btn-logout-mobile').addEventListener('click', logoutUser);
+                } else {
+                    // Restaurar botón original de Login Desktop
+                    authNavContainer.innerHTML = `
+                        <button class="icon-btn" id="profile-modal-btn" aria-label="Perfil de usuario">
+                            <i class="ph ph-user"></i>
+                        </button>
+                    `;
+                    document.getElementById('profile-modal-btn').addEventListener('click', openModal);
+
+                    // Restaurar botón original de Login Móvil
+                    mobileAuthContainer.innerHTML = `
+                        <a href="#" class="mobile-nav-link" id="mobile-login-btn"><span><i class="ph ph-user" style="margin-right: 0.5rem;"></i> Iniciar Sesión</span></a>
+                    `;
+                    document.getElementById('mobile-login-btn').addEventListener('click', () => {
+                        closeMobileMenu();
+                        openModal();
+                    });
+                }
+
+                gestionarVisibilidadResenas();
+            }
+
+            function logoutUser() {
+                localStorage.removeItem('petstore_username');
+                updateNavbarUI();
+                document.getElementById('review-form-box').classList.remove('active');
+            }
+
+            // Envío y Validación del Formulario de Registro/Login
+            authForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                clearErrors();
+                let isValid = true;
+
+                if (!isLoginMode && authNameInput.value.trim() === '') {
+                    errorName.style.display = 'block';
+                    isValid = false;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(authEmailInput.value.trim())) {
+                    errorEmail.style.display = 'block';
+                    isValid = false;
+                }
+
+                if (authPasswordInput.value.length < 6) {
+                    errorPassword.style.display = 'block';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    let usernameToDisplay = '';
+                    if (isLoginMode) {
+                        usernameToDisplay = authEmailInput.value.trim().split('@')[0];
+                    } else {
+                        usernameToDisplay = authNameInput.value.trim();
+                    }
+
+                    localStorage.setItem('petstore_username', usernameToDisplay);
+                    updateNavbarUI();
+                    closeModal();
+                }
+            });
+
+
+            // =======================================================
+            // GESTIÓN DINÁMICA DE RESEÑAS
+            // =======================================================
+            const msgLoginResena = document.getElementById('msgLoginResena');
+            const btnEscribirResena = document.getElementById('btnEscribirResena');
+            const reviewFormBox = document.getElementById('review-form-box');
+            const btnCancelReview = document.getElementById('btn-cancel-review');
+            const btnSubmitReview = document.getElementById('btn-submit-review');
+            const communityReviews = document.getElementById('community-reviews');
+            const formStars = document.getElementById('form-stars');
+            const newReviewText = document.getElementById('new-review-text');
+
+            let selectedReviewRating = 5;
+
+            function gestionarVisibilidadResenas() {
+                const storedUser = localStorage.getItem('petstore_username');
+                if (storedUser) {
+                    msgLoginResena.style.display = 'none';
+                    btnEscribirResena.style.display = 'flex';
+                } else {
+                    msgLoginResena.style.display = 'flex';
+                    btnEscribirResena.style.display = 'none';
+                    reviewFormBox.classList.remove('active');
+                }
+            }
+
+            btnEscribirResena.addEventListener('click', () => {
+                reviewFormBox.classList.add('active');
+                btnEscribirResena.style.display = 'none';
+                resetReviewForm();
+            });
+
+            btnCancelReview.addEventListener('click', () => {
+                reviewFormBox.classList.remove('active');
+                btnEscribirResena.style.display = 'flex';
+            });
+
+            // Manejo interactivo de estrellas en el formulario
+            const formStarsIcons = formStars.querySelectorAll('i');
+            formStarsIcons.forEach((star, index) => {
+                star.addEventListener('click', () => {
+                    selectedReviewRating = index + 1;
+                    actualizarEstrellasFormulario(selectedReviewRating);
+                });
+            });
+
+            function actualizarEstrellasFormulario(rating) {
+                formStarsIcons.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+            }
+
+            function resetReviewForm() {
+                selectedReviewRating = 5;
+                actualizarEstrellasFormulario(5);
+                newReviewText.value = '';
+            }
+
+            // Publicar nueva reseña
+            btnSubmitReview.addEventListener('click', () => {
+                const comment = newReviewText.value.trim();
+                const author = localStorage.getItem('petstore_username') || 'Usuario';
+                
+                if (comment === '') {
+                    alert('Por favor, escribe un comentario antes de publicar.');
+                    return;
+                }
+
+                // Generar HTML de las estrellas
+                let starsHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    if (i < selectedReviewRating) {
+                        starsHTML += '<i class="ph-fill ph-star"></i>';
+                    } else {
+                        starsHTML += '<i class="ph ph-star" style="color: var(--star-inactive)"></i>';
+                    }
+                }
+
+                // Crear elemento de reseña card
+                const reviewCard = document.createElement('div');
+                reviewCard.classList.add('review-card');
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <span class="review-author"><i class="ph-fill ph-user-circle"></i> ${author}</span>
+                        <div class="review-stars">
+                            ${starsHTML}
+                        </div>
+                    </div>
+                    <p class="review-comment">"${comment}"</p>
+                `;
+
+                // Insertar al inicio de la lista
+                communityReviews.insertBefore(reviewCard, communityReviews.firstChild);
+
+                // Cerrar formulario
+                reviewFormBox.classList.remove('active');
+                btnEscribirResena.style.display = 'flex';
+                
+                // Desplazar sutilmente a la nueva reseña
+                reviewCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+
+            // =======================================================
+            // LÓGICA DE TAREA 7: CARRITO GLOBAL DE COMPRAS Y CHECKOUT
+            // =======================================================
+            let cart = [];
+
+            const cartToggleBtn = document.getElementById('cartToggleBtn');
+            const mobileCartBtn = document.getElementById('mobileCartBtn');
+            const cartDrawer = document.getElementById('cartDrawer');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartCloseBtn = document.getElementById('cartCloseBtn');
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const cartBadge = document.getElementById('cartBadge');
+            const mobileCartCount = document.getElementById('mobileCartCount');
+            
+            const cartSubtotal = document.getElementById('cartSubtotal');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const clearCartBtn = document.getElementById('clearCartBtn');
+
+            // Overlays Checkout
+            const checkoutOverlay = document.getElementById('checkoutOverlay');
+            const backToCartBtn = document.getElementById('backToCartBtn');
+            const checkoutOrderItems = document.getElementById('checkoutOrderItems');
+            const checkSubtotal = document.getElementById('checkSubtotal');
+            const checkGrandTotal = document.getElementById('checkGrandTotal');
+            const payNowBtn = document.getElementById('payNowBtn');
+            const checkoutFormGrid = document.getElementById('checkoutFormGrid');
+            const checkoutSuccess = document.getElementById('checkoutSuccess');
+            const successHomeBtn = document.getElementById('successHomeBtn');
+            const checkoutForm = document.getElementById('checkoutForm');
+
+            // Abrir / Cerrar Drawer
+            const toggleCart = () => {
+                cartDrawer.classList.toggle('active');
+                cartOverlay.classList.toggle('active');
+            };
+            
+            cartToggleBtn.addEventListener('click', toggleCart);
+            if(mobileCartBtn) mobileCartBtn.addEventListener('click', () => {
+                closeMobileMenu();
+                toggleCart();
+            });
+            cartCloseBtn.addEventListener('click', toggleCart);
+            cartOverlay.addEventListener('click', toggleCart);
+
+            // Escuchar clicks de añadir al carrito en el catálogo
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.btn-add-cart');
+                // Ignorar si es el botón de reseñas o checkout
+                if (btn && btn.id !== 'btnEscribirResena' && btn.id !== 'btn-submit-review' && btn.id !== 'checkoutBtn') {
+                    const card = btn.closest('.product-card');
+                    if (card) {
+                        const name = card.querySelector('.product-title').textContent;
+                        const priceText = card.querySelector('.current-price').textContent;
+                        const price = parseFloat(priceText.replace('$', '').replace(' MXN', '').replace(',', ''));
+                        const img = card.querySelector('.card-image-wrapper img').src;
+
+                        addToCart(name, price, img);
+                        
+                        // Efecto pop en el Badge
+                        cartBadge.classList.add('pop');
+                        setTimeout(() => cartBadge.classList.remove('pop'), 350);
+                    }
+                }
+            });
+
+            function addToCart(name, price, img) {
+                const existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.qty++;
+                } else {
+                    cart.push({ name, price, img, qty: 1 });
+                }
+                updateCartUI();
+            }
+
+            function updateCartUI() {
+                cartItemsContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `
+                        <div class="cart-empty-state">
+                            <i class="ph ph-shopping-bag-open"></i>
+                            <p>Tu carrito está vacío</p>
+                            <span>¡Explora nuestra tienda y añade los mejores productos para tus mascotas!</span>
+                        </div>
+                    `;
+                    cartBadge.style.display = 'none';
+                    cartBadge.textContent = '0';
+                    mobileCartCount.textContent = '0';
+                    checkoutBtn.disabled = true;
+                    
+                    cartSubtotal.textContent = '$0.00 MXN';
+                    cartTotal.textContent = '$0.00 MXN';
+                    return;
+                }
+
+                let totalCount = 0;
+                let subtotalPrice = 0;
+
+                cart.forEach((item, index) => {
+                    totalCount += item.qty;
+                    const itemTotal = item.price * item.qty;
+                    subtotalPrice += itemTotal;
+
+                    const itemRow = document.createElement('div');
+                    itemRow.classList.add('cart-item');
+                    itemRow.innerHTML = `
+                        <img src="${item.img}" class="cart-item-img" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price-unit">$${item.price.toFixed(2)} MXN c/u</div>
+                            <div class="cart-item-controls">
+                                <button class="qty-btn minus" data-index="${index}">-</button>
+                                <span class="qty-display">${item.qty}</span>
+                                <button class="qty-btn plus" data-index="${index}">+</button>
+                            </div>
+                            <div class="cart-item-total">$${itemTotal.toFixed(2)} MXN</div>
+                        </div>
+                        <button class="cart-item-remove" data-index="${index}"><i class="ph ph-trash"></i></button>
+                    `;
+                    cartItemsContainer.appendChild(itemRow);
+                });
+
+                cartBadge.style.display = 'flex';
+                cartBadge.textContent = totalCount;
+                mobileCartCount.textContent = totalCount;
+                checkoutBtn.disabled = false;
+
+                cartSubtotal.textContent = `$${subtotalPrice.toLocaleString('en-US', {minimumFractionDigits: 2})} MXN`;
+                cartTotal.textContent = `$${subtotalPrice.toLocaleString('en-US', {minimumFractionDigits: 2})} MXN`;
+            }
+
+            // Delegación de eventos dentro del Carrito (Sumar, Restar, Eliminar)
+            cartItemsContainer.addEventListener('click', (e) => {
+                const btnMinus = e.target.closest('.qty-btn.minus');
+                const btnPlus = e.target.closest('.qty-btn.plus');
+                const btnRemove = e.target.closest('.cart-item-remove');
+
+                if (btnMinus) {
+                    const idx = parseInt(btnMinus.getAttribute('data-index'));
+                    if (cart[idx].qty > 1) {
+                        cart[idx].qty--;
+                    } else {
+                        cart.splice(idx, 1);
+                    }
+                    updateCartUI();
+                }
+                if (btnPlus) {
+                    const idx = parseInt(btnPlus.getAttribute('data-index'));
+                    cart[idx].qty++;
+                    updateCartUI();
+                }
+                if (btnRemove) {
+                    const idx = parseInt(btnRemove.getAttribute('data-index'));
+                    cart.splice(idx, 1);
+                    updateCartUI();
+                }
+            });
+
+            // Vaciar carrito por completo
+            clearCartBtn.addEventListener('click', () => {
+                if(cart.length > 0) {
+                    cart = [];
+                    updateCartUI();
+                }
+            });
+
+            // =======================================================
+            // PROCESO DE PAGO (CHECKOUT SCREEN)
+            // =======================================================
+            checkoutBtn.addEventListener('click', () => {
+                // Cerrar drawer
+                toggleCart();
+                // Abrir pantalla de checkout
+                checkoutOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                renderCheckoutSummary();
+            });
+
+            backToCartBtn.addEventListener('click', () => {
+                checkoutOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                toggleCart(); // Reabre el carrito
+            });
+
+            function renderCheckoutSummary() {
+                checkoutOrderItems.innerHTML = '';
+                let total = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.qty;
+                    total += itemTotal;
+
+                    const row = document.createElement('div');
+                    row.classList.add('checkout-order-item');
+                    row.innerHTML = `
+                        <div class="checkout-order-item-name">${item.name}</div>
+                        <div class="checkout-order-item-qty">x${item.qty}</div>
+                        <div class="checkout-order-item-price">$${itemTotal.toFixed(2)}</div>
+                    `;
+                    checkoutOrderItems.appendChild(row);
+                });
+
+                checkSubtotal.textContent = `$${total.toLocaleString('en-US', {minimumFractionDigits: 2})} MXN`;
+                checkGrandTotal.textContent = `$${total.toLocaleString('en-US', {minimumFractionDigits: 2})} MXN`;
+            }
+
+            payNowBtn.addEventListener('click', () => {
+                // Validar campos requeridos nativos de HTML5
+                const inputs = checkoutForm.querySelectorAll('input');
+                let formValid = true;
+
+                inputs.forEach(input => {
+                    if(!input.checkValidity()) {
+                        formValid = false;
+                        input.style.borderColor = '#EF4444';
+                    } else {
+                        input.style.borderColor = 'var(--border-color)';
+                    }
+                });
+
+                if(!formValid) {
+                    alert('Por favor rellena correctamente todos los campos obligatorios de envío y pago.');
+                    return;
+                }
+
+                // Ocultar sección de formulario de checkout e indicar éxito
+                checkoutFormGrid.style.display = 'none';
+                checkoutSuccess.classList.add('active');
+                
+                // Limpiar carrito global tras la compra exitosa
+                cart = [];
+                updateCartUI();
+            });
+
+            successHomeBtn.addEventListener('click', () => {
+                // Cerrar todo y resetear estados
+                checkoutOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                checkoutFormGrid.style.display = 'grid';
+                checkoutSuccess.classList.remove('active');
+                checkoutForm.reset();
+            });
+
+            // Ejecución inicial de Navbars
+            updateNavbarUI();
+        });
+
+        // =========================================================
+            // TAREA 5: ELEMENTOS VISUALES DEL PANEL DE ADMINISTRADOR
+            // =========================================================
+            const adminStyles = document.createElement('style');
+            adminStyles.textContent = `
+                .admin-nav-btn { background: #2B2D42; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s; }
+                .admin-nav-btn:hover { background: #1a1b29; }
+                .admin-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 9999; }
+                .admin-modal.active { opacity: 1; pointer-events: auto; }
+                .admin-box { background: white; padding: 2rem; border-radius: 16px; width: 90%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); position: relative; }
+                .admin-box h3 { margin-bottom: 1.5rem; color: #2B2D42; font-family: 'Poppins', sans-serif; }
+                .admin-box .form-group { margin-bottom: 1.2rem; }
+                .admin-box label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; }
+                .admin-box input { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; }
+                .admin-box .btn-submit { width: 100%; padding: 0.75rem; background: var(--primary-color); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 0.5rem; }
+                .close-admin { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+                .admin-panel-view { display: none; padding: 2rem; background: white; margin: 2rem auto; max-width: 1200px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+                .admin-panel-view.active { display: block; }
+                .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 2px solid var(--bg-main); padding-bottom: 1rem; }
+                .admin-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+                .admin-table th, .admin-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--bg-main); }
+                .admin-table th { background: var(--bg-main); color: var(--text-main); font-weight: 700; }
+                .badge-stock { padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+                .stock-low { background: #FFEBEB; color: #EF4444; }
+                .stock-ok { background: #E6F4EA; color: #137333; }
+            `;
+            document.head.appendChild(adminStyles);
+
+            // Crear Botón de Admin en la Barra de Navegación
+            const navContainer = document.querySelector('.nav-actions') || document.querySelector('nav');
+            if (navContainer) {
+                const adminBtn = document.createElement('button');
+                adminBtn.className = 'admin-nav-btn';
+                adminBtn.innerHTML = '<i class="ph ph-user-gear"></i> Admin';
+                navContainer.insertBefore(adminBtn, navContainer.firstChild);
+
+                // Crear el Modal de Login de Admin
+                const modalHtml = `
+                    <div class="admin-modal" id="adminModal">
+                        <div class="admin-box">
+                            <button class="close-admin" id="closeAdminBtn">&times;</button>
+                            <h3>Ingreso Administrador</h3>
+                            <div class="form-group">
+                                <label>Correo Electrónico</label>
+                                <input type="email" id="adminEmail" placeholder="admin@petstore.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Contraseña</label>
+                                <input type="password" id="adminPassword" placeholder="••••••••">
+                            </div>
+                            <button class="btn-submit" id="adminLoginSubmit">Ingresar al Panel</button>
+                        </div>
+                    </div>
+                    <div class="admin-panel-view" id="adminPanelView">
+                        <div class="admin-header">
+                            <h2><i class="ph ph-shield-check" style="color:var(--primary-color)"></i> Panel de Control - Inventario de Productos</h2>
+                            <button class="admin-nav-btn" id="logoutAdminBtn" style="background:#EF4444">Salir del Panel</button>
+                        </div>
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock Actual</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody"></tbody>
+                        </table>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+                // Asignar los eventos de apertura y cierre
+                const modal = document.getElementById('adminModal');
+                adminBtn.addEventListener('click', () => modal.classList.add('active'));
+                document.getElementById('closeAdminBtn').addEventListener('click', () => modal.classList.remove('active'));
+            }
+    </script>
+</body>
+</html>
